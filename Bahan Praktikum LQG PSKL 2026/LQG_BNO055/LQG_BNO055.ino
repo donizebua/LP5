@@ -37,19 +37,18 @@ float F[2][2] = {
 
 float G[2] = {
   -0.0697,
-  -13.960
+  -13.9607
 };
 
 // Gain Kalman dari PROGRAM 5
 float K[2][2] = {
-  {0.1514, 0.1316},
-  {0.1316, 0.6764}
+{0.0295, 0.0722},
+{0.0722, 0.5062}
 };
 
 // Gain LQR dari PROGRAM 5
 float k[2] = {
-  -0.5521,
-  -0.0837
+-0.5279, -0.0857
 };
 
 const float U_MAX = 0.5;  // batas torsi (N.m)
