@@ -16,10 +16,10 @@ clc; clear; close all;
 % ---- STATE SPACE KONTINYU ----
 % Silakan disesuaikan dengan hasil pemodelan state space di Week 12
 A = [0  1    0        0; 
-     0  0  -67.0734   0;
+     0  0  -18.69141529   0;
      0  0    0        1;
-     0  0  183.8691   0];
-B = [0; 22.9966; 0; -54.9972];
+     0  0  238.51896557   0];
+B = [0; 149.12228716; 0; -1390.5342903];
 % Kasusnya disini hanya tiga feedback diketahui dari MPU dan Encoder
 % Maka kondisinya tidak memenuhi syarat fullstate feedback
 C = [1 0 0 0;      % x dari encoder
@@ -35,7 +35,7 @@ sys_d = c2d(ss(A, B, C, D), Ts, 'zoh');
 [F, G, H, ~] = ssdata(sys_d);
 
 % ---- TUNING LQR ----
-Q_lqr = diag([1.5 1.5 1.5 1.5]);   % silakan divariasikan, bobot [x x_dot theta theta_dot]
+Q_lqr = diag([1 1 20 2]);   % silakan divariasikan, bobot [x x_dot theta theta_dot]
 R_lqr = 1;                         % silakan divariasikan, bobot torsi
 k_lqr = dlqr(F, G, Q_lqr, R_lqr);
 
@@ -60,6 +60,15 @@ disp('=== Gain Kalman ===');
 disp('K ='); disp(K);
 disp('Fc = (I - K*H)*F ='); disp(Fc);
 disp('Gc = (I - K*H)*G ='); disp(Gc);
+
+disp('Pole Open Loop:');
+disp(eig(F));
+
+disp('Pole Closed Loop LQR:');
+disp(eig(F-G*k_lqr));
+
+disp('Pole Estimator:');
+disp(eig(Fc));
 
 % ---- STEP RESPONSE CLOSED LOOP (setpoint x = 1 m) ----
 % Kontrol dengan setpoint posisi: u = -k*xh + k(1)*x_ref

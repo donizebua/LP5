@@ -14,7 +14,12 @@
 clc; clear; close all;
 
 % ---- BACA DATA ----
-data = readmatrix('lqg_theta_log.csv'); % pastikan directory path file csv satu folder dengan program ini
+% Membaca data CSV
+data = csvread('lqg_theta_log.csv', 1, 0);
+
+% Menghapus baris yang mengandung NaN
+data = data(all(~isnan(data), 2), :);
+
 Ts   = 0.01;                            % sama dengan fs = 100 Hz di Arduino
 N    = size(data,1);
 t    = (0:N-1)' * Ts;
@@ -94,7 +99,8 @@ plot(t, dtheta_kf, 'b', 'LineWidth', 1.2);
 ylabel('\theta_p dot (deg/s)'); grid on;
 subplot(3,1,3);
 plot(t, u, 'r', 'LineWidth', 1.2); hold on;
-yline([0.5 -0.5], 'k:');
+yline(0.5, 'k:');
+yline(-0.5, 'k:');
 ylabel('u (N.m)'); xlabel('Waktu (s)'); grid on;
 
 % ---- PLOT 2: DISTRIBUSI GAUSSIAN ----
