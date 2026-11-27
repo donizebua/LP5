@@ -146,7 +146,7 @@ void loop() {
   // ================= PENYESUAIAN SUMBU =================
 
   // Sumbu keseimbangan = angX (PITCH)
-  s1x = angX;
+  s1x = angX + 4.0;
   s2x = 57.29 * (g.x() - gyroOffsetX);
 
   // Jika menggunakan angY (ROLL), gunakan:
