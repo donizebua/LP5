@@ -25,16 +25,16 @@ const float Ts = 1 / fs;
 
 // Model diskrit F dan G ambil baris state theta dan theta_dot saja dari MATLAB
 // Karena program ini hanya memodelkan kendali LQR dengan input sensor MPU6050 saja
-float F[2][2] = {{1.0092, 0.0100}, {1.8443, 1.0092}};
-float G[2]    = {-0.0028, -0.5517};
+float F[2][2] = {{1.0119, 0.0100}, {2.3947, 1.0119}};
+float G[2]    = {-0.0697, -13.960};
 
 // Tuning Gain Kalman (ordo 2x2); ambil bagian yang sebaris dengan state theta dan theta_dot saja
 // Variasikan nilai Qn dan Rn di Matlab
-float K[2][2] = {{0.1646, 0.1354}, {0.1354, 0.6204}};
+float K[2][2] = {{0.1514, 0.1316}, {0.1316, 0.6764}};
 
 // Tuning Gain LQR diskrit (ordo 2x1); ambil bagian yang sebaris
 // Variasikan nilai bobot matriks Q dan R di Matlab
-float k[2]    = {-9.8416, -1.6026};
+float k[2]    = {-0.5521, -0.0837};
 
 const float U_MAX = 0.5;              // batas torsi (N.m)
 

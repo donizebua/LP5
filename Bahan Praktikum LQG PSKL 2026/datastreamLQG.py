@@ -2,7 +2,7 @@ import serial
 import csv
 import time
 
-port = 'COM10'
+port = '/dev/ttyUSB0'
 baud = 115200            # samakan dengan Serial.begin di Arduino
 output_file = 'lqg_theta_log.csv'
 max_data = 1000
